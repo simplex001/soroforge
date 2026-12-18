@@ -18,6 +18,7 @@ DATABASE_URL ?= postgres://soroforge:soroforge@localhost:5432/soroforge?sslmode=
 .DEFAULT_GOAL := help
 
 .PHONY: help
+## Show this help
 help: ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
 		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
