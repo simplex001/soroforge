@@ -19,9 +19,22 @@ DATABASE_URL ?= postgres://soroforge:soroforge@localhost:5432/soroforge?sslmode=
 
 .PHONY: help
 ## Show this help
-help: ## Show this help
-	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
-		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
+help:
+	@awk ' \
+		/^## / { desc = substr($$0, 4); next } \
+		/^[-a-zA-Z_]+:/ { \
+			name = substr($$0, 1, index($$0, ":") - 1); \
+			if (match($$0, /## /)) { \
+				printf "  \033[36m%-18s\033[0m %s\n", name, substr($$0, RSTART + 3); \
+				desc = ""; \
+				next; \
+			} \
+			if (desc != "") { printf "  \033[36m%-18s\033[0m %s\n", name, desc } \
+			desc = ""; \
+			next \
+		} \
+		{ desc = "" } \
+	' $(MAKEFILE_LIST)
 
 . PHONY: build
 build: ## Build the binary into bin/
