@@ -22,7 +22,7 @@ DATABASE_URL ?= postgres://soroforge:soroforge@localhost:5432/soroforge?sslmode=
 help:
 	@awk ' \
 		/^## / { desc = substr($$0, 4); next } \
-		/^[-a-zA-Z_]+:/ { \
+		/^[a-zA-Z0-9_-]+:/ { \
 			name = substr($$0, 1, index($$0, ":") - 1); \
 			if (match($$0, /## /)) { \
 				printf "  \033[36m%-18s\033[0m %s\n", name, substr($$0, RSTART + 3); \
